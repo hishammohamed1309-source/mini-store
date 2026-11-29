@@ -1,7 +1,6 @@
-
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import ProductCard from "../components/ProductCard";
+import ProductCard from "../Components/ProductCard";
 
 function Products() {
   const [products, setProducts] = useState([]);
@@ -39,7 +38,6 @@ function Products() {
 
         const data = await res.json();
         setProducts(data);
-
       } catch (err) {
         setError(err.message);
       } finally {
@@ -62,18 +60,14 @@ function Products() {
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
-
       {/* Header */}
       <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-5 mb-10">
-
         <div>
           <h1 className="text-3xl sm:text-4xl font-bold text-slate-800">
             Our Products
           </h1>
 
-          <p className="text-slate-500 mt-2">
-            Explore our latest collection
-          </p>
+          <p className="text-slate-500 mt-2">Explore our latest collection</p>
         </div>
 
         <select
@@ -89,17 +83,12 @@ function Products() {
             </option>
           ))}
         </select>
-
       </div>
 
       {loading ? (
-        <div className="text-center py-20 text-xl">
-          Loading Products...
-        </div>
+        <div className="text-center py-20 text-xl">Loading Products...</div>
       ) : error ? (
-        <div className="text-center py-20 text-red-500">
-          {error}
-        </div>
+        <div className="text-center py-20 text-red-500">{error}</div>
       ) : (
         <>
           <p className="text-slate-500 mb-6">
@@ -108,24 +97,16 @@ function Products() {
 
           {/* Responsive Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-7">
-
             {products.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-              />
+              <ProductCard key={product.id} product={product} />
             ))}
-
           </div>
 
           {products.length === 0 && (
-            <p className="text-center py-10">
-              No products found.
-            </p>
+            <p className="text-center py-10">No products found.</p>
           )}
         </>
       )}
-
     </section>
   );
 }
