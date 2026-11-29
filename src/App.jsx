@@ -4,8 +4,8 @@ import {
   RouterProvider,
 } from "react-router-dom";
 
-import Navbar from "./Components/Navbar";
-import ProductCard from "./Components/ProductCard";
+import Navbar from "./components/Navbar";
+import ProductCard from "./components/ProductCard";
 import Home from "./Pages/Home";
 import Products from "./Pages/Products";
 import ProductDetails from "./Pages/ProductDetails";
